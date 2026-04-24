@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>宁波旅行规划｜三日游全攻略</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8edf2 100%);
+            color: #2c3e4e;
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: rgba(44, 62, 78, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #B8E1FC, #f5b7a2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: #f5b7a2;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://picsum.photos/id/104/1920/500');
+            background-size: cover;
+            background-position: center 30%;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .hero-tag {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* 布局容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-left: 5px solid #f5b7a2;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e4e;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #34495e;
+        }
+
+        /* 行程表 */
+        .itinerary-day {
+            background: #fef9f0;
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .day-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #e67e22;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid #f0e5d8;
+            padding-bottom: 0.8rem;
+        }
+
+        .time {
+            width: 100px;
+            font-weight: 600;
+            color: #e67e22;
+        }
+
+        .activity {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .detail {
+            width: 100%;
+            color: #6c7a89;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        /* 景点网格 */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .attraction-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.2rem;
+            border: 1px solid #eee;
+            transition: all 0.2s;
+        }
+
+        .attraction-card:hover {
+            border-color: #f5b7a2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .attraction-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: #2c3e4e;
+        }
+
+        .attraction-address {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-bottom: 0.6rem;
+        }
+
+        .btn-map {
+            display: inline-block;
+            background: #ecf0f1;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            text-decoration: none;
+            color: #2c3e4e;
+            margin-top: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-map:hover {
+            background: #f5b7a2;
+            color: white;
+        }
+
+        /* 美食网格 */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .food-item {
+            background: #f8f4f0;
+            padding: 1rem;
+            border-radius: 16px;
+        }
+
+        /* 预算表格 */
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .budget-table th, .budget-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .budget-table th {
+            background: #2c3e4e;
+            color: white;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        footer {
+            background: #2c3e4e;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏮 宁波 · 三天两夜</div>
+            <div class="nav-links">
+                <a href="#行程">行程</a>
+                <a href="#景点">景点</a>
+                <a href="#美食">美食</a>
+                <a href="#交通住宿">交通&住宿</a>
+                <a href="#预算时节">预算&时节</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>书藏古今 · 港通天下</h1>
+        <p>从七千年河姆渡到四百载天一阁，从江南水乡到东海之滨<br>宁波，这座宝藏城市等待你来探索</p>
+        <div class="hero-tag">
+            <span class="badge">🏛️ 中国历史文化名城</span>
+            <span class="badge">🌊 海上丝绸之路起航地</span>
+            <span class="badge">🍜 东海海鲜美食之都</span>
+        </div>
+    </section>
+
+    <main class="container" id="行程">
+        <!-- 行程概览 -->
+        <div class="card">
+            <h2>📅 推荐行程 · 三日游精华版</h2>
+            <div class="itinerary-day">
+                <div class="day-title">📍 Day 1 · 书香月湖 · 城市文脉线</div>
+                <div class="timeline">
+                    <div class="timeline-item"><span class="time">08:30-11:30</span><span class="activity">天一阁博物院</span><div class="detail">亚洲最古老私家藏书楼，400余年历史，宁波必去地标</div></div>
+                    <div class="timeline-item"><span class="time">11:30-12:30</span><span class="activity">月湖公园</span><div class="detail">唐贞观年间开凿，湖光山色，亭台楼阁错落有致</div></div>
+                    <div class="timeline-item"><span class="time">12:30-14:00</span><span class="activity">城隍庙步行街 · 午餐</span><div class="detail">尝正宗宁波汤圆、桂花丸子、红膏炝蟹</div></div>
+                    <div class="timeline-item"><span class="time">14:00-16:00</span><span class="activity">南塘老街</span><div class="detail">百年老街，30余家非遗老字号，边走边吃</div></div>
+                    <div class="timeline-item"><span class="time">16:00-18:00</span><span class="activity">宁波博物馆</span><div class="detail">王澍设计的现代建筑，馆藏七千年历史</div></div>
+                    <div class="timeline-item"><span class="time">19:00起</span><span class="activity">老外滩 · 三江口夜景</span><div class="detail">中国最早外滩，欧式建筑+江景灯光秀，完美收官</div></div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-title">🌊 Day 2 · 东钱湖山水休闲线</div>
+                <div class="timeline">
+                    <div class="timeline-item"><span class="time">09:00-12:00</span><span class="activity">东钱湖环湖 + 小普陀</span><div class="detail">浙江最大天然淡水湖，“西湖风光，太湖气魄”</div></div>
+                    <div class="timeline-item"><span class="time">12:00-14:00</span><span class="activity">韩岭老街 · 午餐</span><div class="detail">千年古街，石板路、马头墙，品尝手工年糕、定胜糕</div></div>
+                    <div class="timeline-item"><span class="time">14:00-16:00</span><span class="activity">南宋石刻公园（可选）</span><div class="detail">国内现存规模最大南宋石刻群</div></div>
+                    <div class="timeline-item"><span class="time">16:00-17:30</span><span class="activity">骑行或陶麓村</span><div class="detail">租车环湖或打卡新晋网红村落</div></div>
+                    <div class="timeline-item"><span class="time">18:00-20:00</span><span class="activity">天一广场商圈</span><div class="detail">晚餐+都市夜生活</div></div>
+                </div>
+            </div>
+            <div class="itinerary-day">
+                <div class="day-title">⛰️ Day 3 · 溪口山水人文线</div>
+                <div class="timeline">
+                    <div class="timeline-item"><span class="time">08:00-12:00</span><span class="activity">雪窦山风景区</span><div class="detail">中国佛教五大名山之一，千丈岩瀑布落差186米</div></div>
+                    <div class="timeline-item"><span class="time">12:00-14:00</span><span class="activity">雪窦寺/弥勒大佛</span><div class="detail">感受佛教文化氛围</div></div>
+                    <div class="timeline-item"><span class="time">14:00-16:00</span><span class="activity">蒋氏故居</span><div class="detail">丰镐房、玉泰盐铺历史建筑</div></div>
+                    <div class="timeline-item"><span class="time">16:00-17:00</span><span class="activity">溪口老街
+
+</span><span class="detail">购买奉化千层饼、芋艿头等特产，返程</span></div>
+                </div>
+            </div>
+            <div style="margin-top: 1rem; background: #f0f4f8; padding: 1rem; border-radius: 16px;">
+                <p><strong>⏱️ 备选方案</strong> · 灵活2日游（人均约700元）：Day1 雪窦山+天一阁+月湖+老外滩；Day2 象山影视城。· 亲子版：Day2 下午可选宁波海洋世界或达人村（50+游乐项目），一天留给东钱湖或植物园。</p>
+            </div>
+        </div>
+
+        <!-- 景点总览 + 导航定位 -->
+        <div class="card" id="景点">
+            <h2>🗺️ 经典景点·一键导航</h2>
+            <div class="attractions-grid">
+                <div class="attraction-card"><div class="attraction-name">📖 天一阁博物院</div><div class="attraction-address">海曙区天一街10号</div><div>亚洲现存最古老藏书楼，400余年历史，明范钦主持建造，AAA景区必逛</div><a class="btn-map" href="https://www.google.com/maps?q=29.868938,121.542005" target="_blank">🗺️ 打开定位</a></div>
+                <div class="attraction-card"><div class="attraction-name">🌙 月湖公园</div><div class="attraction-address">海曙区长春路92号（天一阁·月湖景区内）</div><div>唐贞观年间开凿，“城中江南”，湖光潋滟，免费开放</div><a class="btn-map" href="https://www.google.com/maps?q=29.868938,121.542005" target="_blank">🗺️ 打开定位</a></div>
+                <div class="attraction-card"><div class="attraction-name">🏛️ 老外滩·三江口</div><div class="attraction-address">江北区外马路17号附近</div><div>比上海外滩早20年，中国最早外滩，三江交汇夜景一绝</div><a class="btn-map" href="https://www.google.com/maps?q=29.87594,121.556" target="_blank">🗺️ 打开定位</a></div>
+                <div class="attraction-card"><div class="attraction-name">🏢 宁波博物馆</div><div class="attraction-address">鄞州区首南中路1000号</div><div>王澍设计普利兹克奖建筑，墙面砌旧砖瓦，馆藏千年变迁</div><a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=29.816,121.556" target="_blank">🗺️ 打开定位</a></div>
+                <div class="attraction-card"><div class="attraction-name">🌊 东钱湖·小普陀</div><div class="attraction-address">鄞州区东钱湖镇</div><div>浙江最大天然淡水湖，“西子风韵、太湖气魄”，环湖骑行/游船绝佳</div><a class="btn-map" href="https://www.google.com/maps?q=29.76,121.61" target="_blank">🗺️ 打开定位</a></div>
+                <div class="attraction-card"><div class="attraction-name">⛰️ 雪窦山</div><div class="attraction-address">奉化区溪口镇西北部</div><div>中国佛教五大名山，“四明第一山”，千丈岩瀑布落差186米</div><a class="btn-map" href="https://www.google.com/maps?q=29.683638,121.214829" target="_blank">🗺️ 打开定位</a></div>
+                <div class="attraction-card"><div class="attraction-name">🏘️ 南塘老街</div><div class="attraction-address">海曙区南郊路236号</div><div>百年历史明清建筑，30余家非遗小吃，油赞子、缸鸭狗汤圆必尝</div><a class="btn-map" href="https://www.google.com/maps?q=29.868,121.54" target="_blank">🗺️ 打开定位</a></div>
+                <div class="attraction-card"><div class="attraction-name">🎬 象山影视城</div><div class="attraction-address">象山县新桥镇影视大道8号</div><div>《琅琊榜》《庆余年》取景地，中国首个实景电影主题乐园</div><a class="btn-map" href="https://www.google.com/maps?q=29.288130,121.838561" target="_blank">🗺️ 打开定位</a></div>
+                <div class="attraction-card"><div class="attraction-name">🏯 鼓楼 & 城隍庙</div><div class="attraction-address">海曙区公园路2号附近 / 县学街</div><div>宁波标志性城楼 + 小吃天堂，宁波汤圆、油赞子一条街</div><a class="btn-map" href="https://www.google.com/maps?q=29.868,121.55" target="_blank">🗺️ 打开定位</a></div>
+                <div class="attraction-card"><div class="attraction-name">🌸 宁波植物园</div><div class="attraction-address">镇海区永茂东路1314号</div><div>四季鲜花争艳，拍照绝美，亲子轻松游首选</div><a class="btn-map" href="https://www.google.com/maps?q=29.945616,121.609625" target="_blank">🗺️ 打开定位</a></div>
+            </div>
+        </div>
+
+        <!-- 美食推荐 -->
+        <div class="card" id="美食">
+            <h2>🍜 宁波必吃美食指南</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+                <div style="flex: 1; min-width: 250px;">
+                    <h3>🏆 招牌海鲜</h3>
+                    <ul style="margin-left: 1.2rem;">
+                        <li>🦀 红膏炝蟹 · 咸鲜滑嫩，甬菜百碗之首</li>
+                        <li>🐟 雪菜大汤黄鱼 · 鲜美浓郁，海味遇上雪菜香</li>
+                        <li>🦑 新风鳗鲞 · 鲜咸入味，宁波本味</li>
+                        <li>🐚 酒醉泥螺 · 滑嫩回甘，下酒绝配</li>
+                        <li>🍲 “钱湖之吻”田螺 · 东钱湖特产，软糯清甜</li>
+                    </ul>
+                    <h3 style="margin-top: 1rem;">🥟 特色小吃</h3>
+                    <ul style="margin-left: 1.2rem;">
+                        <li>🍡 宁波汤圆（缸鸭狗） · 软糯香甜，南塘老街必吃</li>
+                        <li>🌯 宁波油赞子 · 排长队的薄脆小食</li>
+                        <li>🍪 宁海麦饼、梁弄大糕 · 传统糕点麦香四溢</li>
+                        <li>🍢 烤菜年糕、奉化千层饼 · 地道烟火味</li>
+                    </ul>
+                </div>
+                <div style="flex: 1; min-width: 250px;">
+                    <h3>⭐ 进阶探店</h3>
+                    <ul style="margin-left: 1.2rem;">
+                        <li>🍜 象山石浦海鲜面 · 码头直达餐桌，浇头汤慢熬2小时</li>
+                        <li>🍜 仓桥面结店 · 仅此一家绝无分号，每日营业4.5小时</li>
+                        <li>🏠 甬上老弄堂宁波菜 · 海曙区联丰中路88号，古色古香</li>
+                        <li>🍣 白沙码头海鲜大排档 · 本地人夜宵宝藏地</li>
+                        <li>🍽️ 宁海食府（连锁） · 码头直供海鲜，不食不时</li>
+                    </ul>
+                    <p style="margin-top: 0.8rem; background: #fff5eb; padding: 0.6rem; border-radius: 16px;">💡 贴士：南塘老街一次性吃遍经典甬味最省心；4-6月尝杨梅+蛏子季，9月开渔季海鲜最新鲜。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 交通 + 住宿 -->
+        <div class="card" id="交通住宿">
+            <h2>🚇 交通 & 🏨 住宿攻略</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+                <div style="flex: 1; min-width: 260px;">
+                    <h3>✅ 如何抵达宁波</h3>
+                    <p>✈️ 机场：栎社国际机场（NGB），地铁2号线约30分钟到市区；机场大巴票价12元。</p>
+                    <p>🚄 高铁/火车：优先选宁波站（市中心），出站无缝接驳地铁2号线/4号线。</p>
+                    <p>🚌 长途：汽车南站位于火车站附近，换乘便捷。</p>
+                    <h3 style="margin-top: 1rem;">🚌 市内交通</h3>
+                    <p>🚇 地铁1/2/4/5号线覆盖所有核心景点，推荐15元一日票。</p>
+                    <p>🚲 东钱湖骑行40元/小时，公共交通＋步行最推荐。</p>
+                    <p>🚕 网约车夜间方便，市中心不建议自驾（车位紧张）。</p>
+                </div>
+                <div style="flex: 1; min-width: 260px;">
+                    <h3>🏡 住宿区域推荐</h3>
+                    <ul style="margin-left: 1.2rem;">
+                        <li>🏙️ 天一广场/城隍庙/鼓楼（首选） · ¥400-600/晚，交通餐饮最佳平衡</li>
+                        <li>🌃 老外滩/三江口 · ¥400-700/晚，江景+夜生活首选</li>
+                        <li>🏞️ 东钱湖周边 · ¥200-600/晚，深度度假体验</li>
+                        <li>🏰 东部新城 · ¥450-700/晚，安静现代舒适</li>
+                        <li>⛰️ 奉化溪口镇 · ¥200-500/晚，方便深度游览雪窦山</li>
+                    </ul>
+                    <p style="margin-top: 0.8rem;"><strong>🎫 文旅卡优惠</strong>：提前购买宁波文旅卡可免多景点门票；部分赛事期间老外滩指定酒店享折扣。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 预算 + 时节 vs 月历玩法 -->
+        <div class="card" id="预算时节">
+            <h2>💰 预算参考 · 时节玩法</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+                <div style="flex: 1; overflow-x: auto;">
+                    <h3>预算预估（不含大交通）</h3>
+                    <table class="budget-table">
+                        <thead><tr><th>项目</th><th>经济型（3日）</th><th>舒适型（3日）</th></tr></thead>
+                        <tbody>
+                            <tr><td>🎫 门票</td><td>¥200-300</td><td>¥300-500</td></tr>
+                            <tr><td>🍜 餐饮</td><td>¥150-250/天</td><td>¥250-450/天</td></tr>
+                            <tr><td>🏨 住宿（两晚）</td><td>¥300-500</td><td>¥800-1300</td></tr>
+                            <tr><td>🚇 市内交通</td><td>¥50-100</td><td>¥100-200</td></tr>
+                            <tr><td><strong>总计预估</strong></td><td><strong>¥700-1100</strong></td><td><strong>¥1450-2450</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="flex: 1;">
+                    <h3>🌸 四季&月历玩法</h3>
+                    <p>🌿 春季（3-5月）：桃花、杜鹃、油菜花期，奉化萧王庙天下第一桃园、金峨山漫山杜鹃。</p>
+                    <p>🏖️ 夏季（6-8月）：象山松兰山海滨避暑；8月四明山仰天湖观星。</p>
+                    <p>🍂 秋季（9-11月）：开渔节千帆竞发，四明山彩林云海，层林尽染。</p>
+                    <p>⛄ 冬季（12-2月）：奉化商量岗雾凇云海，宁海森林温泉暖身。</p>
+                    <p><strong>🌱 每月亮点</strong>：3月桃林油菜花｜4月杜鹃｜5-6月摘杨梅+梅雨季｜7月滨海逐浪｜8月观星｜9月开渔节｜10月古枫银杏｜11月彩林云海｜12月水杉红枫｜1-2月温泉赏梅雾凇</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 实用贴士 -->
+        <div class="card">
+            <h2>💡 贴心小贴士</h2>
+            <ul style="margin-left: 1.5rem;">
+                <li>📱 提前预约：宁波博物馆免费但需预约，天一阁等景区可在官方公众号提前购票。</li>
+                <li>👟 穿舒适的步行鞋：城市漫步+东钱湖骑行+雪窦山登山都需轻便鞋装。</li>
+                <li>☁️ 关注天气：春季温差大，5-6月备雨具，夏季做好防晒。</li>
+                <li>🎫 文旅卡+支付宝乘车码：市区刷码乘地铁最方便，文旅卡免票或折扣多景点。</li>
+                <li>🗺️ 导航：复制文内地址或点击“打开定位”直接跳转手机地图，省时省力。</li>
+                <li>🧳 行李寄存：火车站和天一广场周边有自助储物柜，赶车日可寄存后再游玩。</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>📍 宁波旅行规划 · 攻略网站 | 所有景点定位均支持手机端导航</p>
+        <p style="font-size: 0.85rem; margin-top: 0.5rem;">✈️ 说走就走 · 书藏古今，港通天下，宁波等你来探</p>
+    </footer>
+</body>
+</html>
